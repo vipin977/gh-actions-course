@@ -1,0 +1,38 @@
+name: 08 - Using Variables
+on:
+  push:
+  workflow_dispatch:
+
+env:
+    WORKFLOW_VAR: 'I am a workflow env var'
+    OVERWRITTEN: 'I will be overwritten by job env var'
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    env:
+      MY_VAR: 'I am a workflow env var'
+      my_var2: 'I am another workflow env var'
+    steps:
+      - name: Print Workflow Env Variables
+        run: |
+          echo "Workflow env var: ${{env.WORKFLOW_VAR}}"
+          echo "Overwritten env var: ${{env.OVERWRITTEN}}"
+      - name: Print Variable
+        env:
+         STEP_VAR: 'I am a step env var'
+         step_var2: 'I am another step env var'
+        run: |
+          echo "Step env var: ${{env.STEP_VAR}}"
+          echo "Workflow env var: ${{env.MY_VAR}}"
+          echo "JJob env var 2: ${{env.my_var2}}"
+          echo "Step env var 2: ${{env.step_var2}}"
+          echo "Overwritten env var: ${{env.OVERWRITTEN}}"
+  override:
+    name: Override job variable
+    runs-on: ubuntu-latest
+    env:
+      OVERWRITTEN: 'I am a job env var'
+    steps:
+      - name: Print Overridden Variable
+        run: |
+          echo "Overwritten env var: ${{env.OVERWRITTEN}}"
